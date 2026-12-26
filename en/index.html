@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is LIA-Code?</title>
+  <meta name="description" content="LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile. Definition, worked example, specification v1.0.2.">
+  <link rel="canonical" href="https://papystalker.github.io/en/">
+  <link rel="alternate" hreflang="fr" href="https://papystalker.github.io/">
+  <link rel="alternate" hreflang="en" href="https://papystalker.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://papystalker.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What is LIA-Code?">
+  <meta property="og:description" content="LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile. Definition, worked example, specification v1.0.2.">
+  <meta property="og:url" content="https://papystalker.github.io/en/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://papystalker.github.io/en/",
+ "name": "What is LIA-Code?",
+ "inLanguage": "en",
+ "description": "LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile. Definition, worked example, specification v1.0.2.",
+ "dateModified": "2026-12-26",
+ "author": {
+  "@type": "Person",
+  "name": "Luc Chevry"
+ },
+ "about": {
+  "@type": "ComputerLanguage",
+  "name": "LIA-Code",
+  "description": "LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile.",
+  "url": "https://papystalker.github.io/en/",
+  "sameAs": [
+   "https://doi.org/10.5281/zenodo.25608804",
+   "https://doi.org/10.5281/zenodo.25632865",
+   "https://github.com/PapyStalker/LIA-Code"
+  ]
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is LIA-Code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile. It is used to write reasoning down step by step, with its checks and what it does with each outcome, whether the reasoning is carried out by a human, by an AI, or by both together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why “non-commutative”?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the order of reasoning matters. A >> B is not B >> A: what comes out of A is what B examines."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does LIA-Code do when the answer is not known?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The reasoning returns “not established”. LIA-Code is built on intuitionistic logic: a statement is held only if it is constructed. What is not constructed is not established, never false. A refutation is itself a construction."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is it for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For composing reasoning, known (from a library) or current, around hypotheses stated in plain language, and for orchestrating the AI models and agents that carry it out. Its first principle: “AI does not think in place of the human. It magnifies their reasoning.”"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it a programming language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not an imperative one. LIA-Code does not manipulate data in the classical sense; it orchestrates intentions. Every program is a Manifest: it carries its own identity, code, documentation and traceability."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the current status?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Specification v1.0.2 was published on December 24, 2026, in French, and has been translated into English. There is no public runtime or compiler yet. The text has not been peer reviewed, and no gain has been measured so far."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who created LIA-Code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Luc Chevry, founder of LIA - Information Services (SAS), in France. LIA-Code is a trademark of LIA - Information Services."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it freely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The specification is published under the CC BY-NC 4.0 license: free for non-commercial use, with attribution. Commercial use is by agreement with Luc Chevry."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <span class="name">LIA-Code</span>
+    <a href="../index.html" hreflang="fr" lang="fr">Français</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>What is LIA-Code?</h1>
+        <p class="lead"><strong>LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile.</strong> It is used to write reasoning down step by step, with its checks and what it does with each outcome, whether the reasoning is carried out by a human, by an AI, or by both together.</p>
+      </div>
+      <svg class="fig" viewBox="0 0 480 330" role="img" aria-label="Diagram: the question “Did Paul come?” becomes two questions examined separately, then four outcomes: 00 not established, 01 refuted, 11 uncertain, 10 held."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="110" y="8" width="260" height="46" rx="6"/><text class="qt" x="240" y="37">Did Paul come?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Established: he came?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Established: he did not?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Not established</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Refuted</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Uncertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Held</text></svg>
+    </section>
+    <section>
+      <h2>An example: did Paul come?</h2>
+      <p>We read a text and wonder whether Paul came. LIA-Code does not ask one question but two, and examines them separately:</p>
+      <pre><code>Read &gt;&gt; {Came}( "according to the text, Paul came",
+                "according to the text, Paul did not come" )</code></pre>
+      <p>Failing to establish the first does not prove the second. So there are four outcomes, and the reasoning states in advance what it does with each one:</p>
+      <ul class="cards">
+        <li class="card">
+          <p class="mask" aria-hidden="true">00</p>
+          <h3><code>NonEtabli</code></h3>
+          <p class="when">Not established: neither one is</p>
+          <dl><dt>The text says</dt><dd>“Paul had promised to come.”</dd><dt>We conclude</dt><dd>Nothing allows a conclusion.</dd><dt>Next step</dt><dd>ask the author</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">01</p>
+          <h3><code>Refute</code></h3>
+          <p class="when">Refuted: only the second is established</p>
+          <dl><dt>The text says</dt><dd>“Paul stayed at home.”</dd><dt>We conclude</dt><dd>Paul did not come.</dd><dt>Next step</dt><dd>quote the passage</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">11</p>
+          <h3><code>Incertain</code></h3>
+          <p class="when">Uncertain: both are established</p>
+          <dl><dt>The text says</dt><dd>“Paul arrived late. […] Paul stayed at home.”</dd><dt>We conclude</dt><dd>The text contradicts itself.</dd><dt>Next step</dt><dd>ask the author</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">10</p>
+          <h3><code>Tenu</code></h3>
+          <p class="when">Held: only the first is established</p>
+          <dl><dt>The text says</dt><dd>“Paul arrived late.”</dd><dt>We conclude</dt><dd>Paul came.</dd><dt>Next step</dt><dd>quote the passage</dd></dl>
+        </li>
+      </ul>
+      <p>A piece of reasoning written in LIA-Code is called a <strong>Book</strong>. Here <code>{Came}</code> is a <code>{Dunn}</code>, the form that examines the case for and the case against. Keywords stay in French in every Book. The sentences about Paul are illustrations.</p>
+      <details>
+        <summary>Show the complete Book</summary>
+        <pre><code>Code(Paul_Came) {
+    version: "0.1.0",
+    lia: "1.0.2",
+    intention: Analytique
+}
+
+[Workers]
+    Read : Reading_the_text
+    Quote : Quoting_the_passage
+    Ask : Question_to_the_author
+
+[Constructs]
+[Dunn.Came]
+[Came.NonEtabli]
+    ## 00: nothing allows a conclusion
+    Ask
+[Came.Refute]
+    ## 01: Paul did not come
+    Quote
+[Came.Incertain]
+    ## 11: the text contradicts itself
+    Ask
+[Came.Tenu]
+    ## 10: Paul came
+    Quote
+
+[Pipeline]
+    Read &gt;&gt; {Came}( "according to the text, Paul came",
+                    "according to the text, Paul did not come" )</code></pre>
+      </details>
+    </section>
+    <section>
+      <h2>Common questions</h2>
+      <h3>Why “non-commutative”?</h3>
+      <p>Because the order of reasoning matters. <code>A &gt;&gt; B</code> is not <code>B &gt;&gt; A</code>: what comes out of A is what B examines.</p>
+      <h3>What does LIA-Code do when the answer is not known?</h3>
+      <p>The reasoning returns “not established”. LIA-Code is built on intuitionistic logic: a statement is held only if it is constructed. What is not constructed is not established, never false. A refutation is itself a construction.</p>
+      <h3>What is it for?</h3>
+      <p>For composing reasoning, known (from a library) or current, around hypotheses stated in plain language, and for orchestrating the AI models and agents that carry it out. Its first principle: “AI does not think in place of the human. It magnifies their reasoning.”</p>
+      <h3>Is it a programming language?</h3>
+      <p>Not an imperative one. LIA-Code does not manipulate data in the classical sense; it orchestrates intentions. Every program is a Manifest: it carries its own identity, code, documentation and traceability.</p>
+      <h3>What is the current status?</h3>
+      <p>Specification v1.0.2 was published on December 24, 2026, in French, and has been translated into English. There is no public runtime or compiler yet. The text has not been peer reviewed, and no gain has been measured so far.</p>
+      <h3>Who created LIA-Code?</h3>
+      <p>Luc Chevry, founder of LIA - Information Services (SAS), in France. LIA-Code is a trademark of LIA - Information Services.</p>
+      <h3>Can I use it freely?</h3>
+      <p>The specification is published under the CC BY-NC 4.0 license: free for non-commercial use, with attribution. Commercial use is by agreement with Luc Chevry.</p>
+    </section>
+    <section>
+      <h2>Read the specification</h2>
+      <ul class="read">
+        <li><a href="https://doi.org/10.5281/zenodo.25632865">Specification v1.0.2, English translation</a><span>Zenodo, DOI 10.5281/zenodo.25632865.</span></li>
+        <li><a href="https://doi.org/10.5281/zenodo.25608804">French original</a><span>Zenodo, DOI 10.5281/zenodo.25608804. This is the authoritative text.</span></li>
+        <li><a href="https://github.com/PapyStalker/LIA-Code">The GitHub repository</a><span>Markdown texts, condensed versions and diagrams.</span></li>
+        <li><a href="https://github.com/PapyStalker/LIA-Code/blob/main/spec/v1.0.2/LIA-Code-Specification-v1_0_2-CONDENSED-EN.md">Condensed version</a><span>To give to an AI that reads or writes LIA-Code.</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>© 2025-2026 Luc Chevry. Page updated on December 26, 2026.</p></footer>
+</body>
+</html>

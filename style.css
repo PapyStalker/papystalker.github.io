@@ -1,0 +1,53 @@
+/* Couleurs du site lia-is.com : vert profond et or */
+:root {
+  --bg: #f8f9fa; --panel: #ffffff; --text: #23302b; --soft: #55635d;
+  --title: #003d2b; --gold: #C49A2C; --line: #d9d2bd; --link: #00604a;
+  --code-bg: #002B1F; --code: #f3e7c0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0f0a; --panel: #0f1c16; --text: #e4e6df; --soft: #a9b3ac;
+    --title: #D4AF37; --gold: #D4AF37; --line: #2c4438; --link: #e6c65c;
+    --code-bg: #002B1F; --code: #f3e7c0;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 1.0625rem/1.65 Inter, "Segoe UI", system-ui, sans-serif; }
+header, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+h1, h2, h3, .name { font-family: Montserrat, "Segoe UI", system-ui, sans-serif; color: var(--title); line-height: 1.25; }
+.name { font-weight: 700; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); margin-bottom: 1.25rem; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .3rem; }
+p { max-width: 44rem; margin-bottom: 1rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.intro { padding: 2.5rem 0 2rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.fig { width: 100%; height: auto; }
+.fig text { font: 600 14px Inter, "Segoe UI", system-ui, sans-serif; text-anchor: middle; fill: var(--text); }
+.fig .wire { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.fig .q { fill: var(--code-bg); } .fig .qt { fill: var(--code); font-size: 18px; }
+.fig .b { fill: var(--panel); stroke: var(--gold); stroke-width: 2; }
+.fig .c { fill: var(--code-bg); stroke: var(--gold); stroke-width: 3; }
+.fig .m { fill: var(--code); font: 700 19px "Cascadia Code", Consolas, ui-monospace, monospace; }
+.lead { font-size: 1.25rem; line-height: 1.55; }
+section { padding: 1.75rem 0; }
+code, pre { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
+p code { font-size: .92em; }
+pre { background: var(--code-bg); color: var(--code); padding: 1.1rem 1.25rem; border-radius: 8px; overflow-x: auto; font-size: .92rem; line-height: 1.6; margin-bottom: 1.25rem; }
+.cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.25rem 0 1.5rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; }
+.card h3 { margin: .1rem 0 .3rem; }
+.mask { font: 700 1.6rem/1.2 "Cascadia Code", Consolas, ui-monospace, monospace; color: var(--gold); margin: 0; }
+.when { font-size: .95rem; margin-bottom: .9rem; min-height: 3.2em; }
+dl { font-size: .95rem; line-height: 1.5; }
+dt { color: var(--soft); font-size: .85rem; }
+dd { margin: 0 0 .6rem; }
+summary { cursor: pointer; color: var(--link); font-weight: 600; margin-bottom: 1rem; }
+.read { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
+.read a { font-weight: 600; }
+.read span { display: block; color: var(--soft); font-size: .95rem; }
+footer { color: var(--soft); font-size: .9rem; padding-top: 1.5rem; padding-bottom: 2.5rem; }
+@media (max-width: 60rem) { .intro { grid-template-columns: 1fr; gap: 1.5rem; } .fig { max-width: 34rem; } .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 36rem) { .cards, .read { grid-template-columns: 1fr; } .when { min-height: 0; } .lead { font-size: 1.15rem; } pre { font-size: .8rem; } }

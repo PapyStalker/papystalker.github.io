@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIA-Code, c'est quoi ?</title>
+  <meta name="description" content="LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA. Définition, exemple commenté, spécification v1.0.2.">
+  <link rel="canonical" href="https://papystalker.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://papystalker.github.io/">
+  <link rel="alternate" hreflang="en" href="https://papystalker.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://papystalker.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LIA-Code, c'est quoi ?">
+  <meta property="og:description" content="LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA. Définition, exemple commenté, spécification v1.0.2.">
+  <meta property="og:url" content="https://papystalker.github.io/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://papystalker.github.io/",
+ "name": "LIA-Code, c'est quoi ?",
+ "inLanguage": "fr",
+ "description": "LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA. Définition, exemple commenté, spécification v1.0.2.",
+ "dateModified": "2026-12-26",
+ "author": {
+  "@type": "Person",
+  "name": "Luc Chevry"
+ },
+ "about": {
+  "@type": "ComputerLanguage",
+  "name": "LIA-Code",
+  "description": "LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA.",
+  "url": "https://papystalker.github.io/",
+  "sameAs": [
+   "https://doi.org/10.5281/zenodo.25608804",
+   "https://doi.org/10.5281/zenodo.25632865",
+   "https://github.com/PapyStalker/LIA-Code"
+  ]
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LIA-Code, c'est quoi ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA. Elle sert à écrire un raisonnement étape par étape, avec ses points de contrôle et ce qu'il fait de chaque issue, qu'il soit mené par un humain, par une IA ou par les deux ensemble."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi « non commutative » ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Parce que l'ordre d'un raisonnement compte. A >> B n'est pas B >> A : ce qui sort de A est ce qu'examine B."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que fait LIA-Code quand on ne sait pas ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "À quoi ça sert ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Est-ce un langage de programmation ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pas au sens impératif. LIA-Code ne manipule pas des données au sens classique, il orchestre des intentions. Chaque programme est un Manifeste : il porte à la fois son identité, son code, sa documentation et sa traçabilité."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Où en est le projet ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La spécification v1.0.2 est publiée depuis le 24 décembre 2026, en français, et traduite en anglais. Il n'y a pas encore d'exécuteur ni de compilateur public. Le texte n'a pas été relu par des pairs et aucun gain n'a été mesuré à ce jour."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui a créé LIA-Code ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Luc Chevry, fondateur de LIA - Information Services (SAS), en France. LIA-Code est une marque de LIA - Information Services."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on l'utiliser librement ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La spécification est publiée sous licence CC BY-NC 4.0 : usage non commercial libre, en citant l'auteur. Usage commercial : sur accord de Luc Chevry."
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <span class="name">LIA-Code</span>
+    <a href="en/index.html" hreflang="en" lang="en">English</a>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>LIA-Code, c'est quoi ?</h1>
+        <p class="lead"><strong>LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA.</strong> Elle sert à écrire un raisonnement étape par étape, avec ses points de contrôle et ce qu'il fait de chaque issue, qu'il soit mené par un humain, par une IA ou par les deux ensemble.</p>
+      </div>
+      <svg class="fig" viewBox="0 0 480 330" role="img" aria-label="Schéma : la question « Paul est-il venu ? » devient deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="110" y="8" width="260" height="46" rx="6"/><text class="qt" x="240" y="37">Paul est-il venu ?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : il est venu ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : il n'est pas venu ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text></svg>
+    </section>
+    <section>
+      <h2>Un exemple : Paul est-il venu ?</h2>
+      <p>On lit un texte et on se demande si Paul est venu. LIA-Code ne pose pas une question, mais deux, et les examine séparément :</p>
+      <pre><code>Lire &gt;&gt; {Venue}( "d'après le texte, Paul est venu",
+                 "d'après le texte, Paul n'est pas venu" )</code></pre>
+      <p>Ne pas pouvoir établir la première ne prouve pas la seconde. Il y a donc quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
+      <ul class="cards">
+        <li class="card">
+          <p class="mask" aria-hidden="true">00</p>
+          <h3><code>NonEtabli</code></h3>
+          <p class="when">Aucune des deux n'est établie</p>
+          <dl><dt>Le texte dit</dt><dd>« Paul avait promis de venir. »</dd><dt>On retient</dt><dd>Rien ne permet de conclure.</dd><dt>Ensuite</dt><dd>demander à l'auteur</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">01</p>
+          <h3><code>Refute</code></h3>
+          <p class="when">Seule la seconde est établie</p>
+          <dl><dt>Le texte dit</dt><dd>« Paul est resté chez lui. »</dd><dt>On retient</dt><dd>Paul n'est pas venu.</dd><dt>Ensuite</dt><dd>citer le passage</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">11</p>
+          <h3><code>Incertain</code></h3>
+          <p class="when">Les deux sont établies</p>
+          <dl><dt>Le texte dit</dt><dd>« Paul est arrivé en retard. […] Paul est resté chez lui. »</dd><dt>On retient</dt><dd>Le texte se contredit.</dd><dt>Ensuite</dt><dd>demander à l'auteur</dd></dl>
+        </li>
+        <li class="card">
+          <p class="mask" aria-hidden="true">10</p>
+          <h3><code>Tenu</code></h3>
+          <p class="when">Seule la première est établie</p>
+          <dl><dt>Le texte dit</dt><dd>« Paul est arrivé en retard. »</dd><dt>On retient</dt><dd>Paul est venu.</dd><dt>Ensuite</dt><dd>citer le passage</dd></dl>
+        </li>
+      </ul>
+      <p>Un raisonnement écrit en LIA-Code s'appelle un <strong>Livre</strong>. <code>{Venue}</code> est ici un <code>{Dunn}</code> : la forme qui examine le pour et le contre. Les phrases sur Paul sont données pour illustrer.</p>
+      <details>
+        <summary>Voir le Livre complet</summary>
+        <pre><code>Code(Venue_de_Paul) {
+    version: "0.1.0",
+    lia: "1.0.2",
+    intention: Analytique
+}
+
+[Workers]
+    Lire : Lecture_du_texte
+    Citer : Citation_du_passage
+    Demander : Question_a_l_auteur
+
+[Constructs]
+[Dunn.Venue]
+[Venue.NonEtabli]
+    ## 00 : rien ne permet de conclure
+    Demander
+[Venue.Refute]
+    ## 01 : Paul n'est pas venu
+    Citer
+[Venue.Incertain]
+    ## 11 : le texte se contredit
+    Demander
+[Venue.Tenu]
+    ## 10 : Paul est venu
+    Citer
+
+[Pipeline]
+    Lire &gt;&gt; {Venue}( "d'après le texte, Paul est venu",
+                     "d'après le texte, Paul n'est pas venu" )</code></pre>
+      </details>
+    </section>
+    <section>
+      <h2>Les questions qu'on se pose</h2>
+      <h3>Pourquoi « non commutative » ?</h3>
+      <p>Parce que l'ordre d'un raisonnement compte. <code>A &gt;&gt; B</code> n'est pas <code>B &gt;&gt; A</code> : ce qui sort de A est ce qu'examine B.</p>
+      <h3>Que fait LIA-Code quand on ne sait pas ?</h3>
+      <p>Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction.</p>
+      <h3>À quoi ça sert ?</h3>
+      <p>À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »</p>
+      <h3>Est-ce un langage de programmation ?</h3>
+      <p>Pas au sens impératif. LIA-Code ne manipule pas des données au sens classique, il orchestre des intentions. Chaque programme est un Manifeste : il porte à la fois son identité, son code, sa documentation et sa traçabilité.</p>
+      <h3>Où en est le projet ?</h3>
+      <p>La spécification v1.0.2 est publiée depuis le 24 décembre 2026, en français, et traduite en anglais. Il n'y a pas encore d'exécuteur ni de compilateur public. Le texte n'a pas été relu par des pairs et aucun gain n'a été mesuré à ce jour.</p>
+      <h3>Qui a créé LIA-Code ?</h3>
+      <p>Luc Chevry, fondateur de LIA - Information Services (SAS), en France. LIA-Code est une marque de LIA - Information Services.</p>
+      <h3>Peut-on l'utiliser librement ?</h3>
+      <p>La spécification est publiée sous licence CC BY-NC 4.0 : usage non commercial libre, en citant l'auteur. Usage commercial : sur accord de Luc Chevry.</p>
+    </section>
+    <section>
+      <h2>Lire la spécification</h2>
+      <ul class="read">
+        <li><a href="https://doi.org/10.5281/zenodo.25608804">Spécification v1.0.2, en français</a><span>Zenodo, DOI 10.5281/zenodo.25608804. C'est le texte qui fait foi.</span></li>
+        <li><a href="https://doi.org/10.5281/zenodo.25632865">Traduction anglaise</a><span>Zenodo, DOI 10.5281/zenodo.25632865.</span></li>
+        <li><a href="https://github.com/PapyStalker/LIA-Code">Le dépôt GitHub</a><span>Textes en Markdown, versions condensées et schémas.</span></li>
+        <li><a href="https://github.com/PapyStalker/LIA-Code/blob/main/spec/v1.0.2/LIA-Code-Specification-v1_0_2-CONDENSEE.md">Version condensée</a><span>À donner à une IA qui lit ou écrit du LIA-Code.</span></li>
+      </ul>
+    </section>
+  </main>
+  <footer><p>© 2025-2026 Luc Chevry. Page mise à jour le 26 décembre 2026.</p></footer>
+</body>
+</html>
