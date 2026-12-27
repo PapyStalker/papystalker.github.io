@@ -27,7 +27,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline
 .fig { width: 100%; height: auto; }
 .fig text { font: 600 14px Inter, "Segoe UI", system-ui, sans-serif; text-anchor: middle; fill: var(--text); }
 .fig .wire { fill: none; stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
-.fig .q { fill: var(--code-bg); } .fig .qt { fill: var(--code); font-size: 18px; }
+.fig .tip { fill: var(--gold); } .fig .q { fill: var(--code-bg); } .fig .qt { fill: var(--code); font-size: 18px; }
 .fig .b { fill: var(--panel); stroke: var(--gold); stroke-width: 2; }
 .fig .c { fill: var(--code-bg); stroke: var(--gold); stroke-width: 3; }
 .fig .m { fill: var(--code); font: 700 19px "Cascadia Code", Consolas, ui-monospace, monospace; }
