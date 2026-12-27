@@ -118,90 +118,99 @@
         <h1>LIA-Code, c'est quoi ?</h1>
         <p class="lead"><strong>LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA.</strong> Elle sert à écrire un raisonnement étape par étape, avec ses points de contrôle et ce qu'il fait de chaque issue, qu'il soit mené par un humain, par une IA ou par les deux ensemble.</p>
       </div>
-      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Schéma : la question « Se laver les mains sauve-t-il ? » devient deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu. Depuis 00, on impose le lavage, on mesure, et on revient à la question."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Se laver les mains sauve-t-il ?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : la fièvre recule ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : elle ne recule pas ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text><path class="wire" d="M60 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Essayer : laver, puis mesurer</text></svg>
+      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Schéma : on compare les mesures avec deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu. Depuis 00 et 01, on essaie l&#x27;hypothèse suivante, on mesure, et on compare de nouveau."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Comparer les mesures</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : la fièvre recule ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : elle ne recule pas ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text><path class="wire" d="M60 312V330M180 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Essayer l'hypothèse, mesurer</text></svg>
     </section>
     <section>
-      <h2>Un exemple : se laver les mains, Vienne, 1847</h2>
-      <p>Dans la même maternité, la fièvre puerpérale tue bien plus de mères à la clinique des médecins qu'à celle des sages-femmes. Les médecins, eux, viennent de la salle d'autopsie. Le docteur Semmelweis pose une hypothèse : leur imposer de se laver les mains après l'autopsie ferait reculer la fièvre. LIA-Code ne pose pas une question, mais deux, et les examine séparément. Si rien n'est établi, on essaie, on mesure, et on juge de nouveau :</p>
-      <pre><code>[Pipeline]
-    Lire &gt;&gt; @Juger
+      <h2>Un exemple : la fièvre de Vienne, 1847</h2>
+      <p>Dans la même maternité, la fièvre puerpérale tue bien plus de mères à la clinique des médecins qu'à celle des sages-femmes. Les médecins, eux, viennent de la salle d'autopsie. Le docteur Semmelweis cherche la cause. On lit les registres, on compare les mesures, on essaie une hypothèse, et on recommence avec les nouvelles mesures :</p>
+      <pre><code>[Hypotheses]
+    H1 : se laver les mains après l'autopsie, durée un mois
+    H2 : aérer les salles, durée un mois
+    H3 : changer le linge, durée un mois
 
-[Vienne.Juger]
-    {Lavage}( "d'après les chiffres, se laver les mains après l'autopsie fait reculer la fièvre",
-              "d'après les chiffres, se laver les mains après l'autopsie ne fait pas reculer la fièvre"
-              : "NonEtabli" &gt;&gt; @Essayer )
-
-[Vienne.Essayer]
-    Imposer &gt;&gt; Mesurer &gt;&gt; @Juger</code></pre>
-      <p>Tant que personne n'a essayé, rien n'est établi, et cela ne prouve pas que le lavage soit inutile. Il y a donc quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
+[Pipeline]
+    $Tour = 0 &gt;&gt; Lire
+    &gt;&gt; {
+         {Comparer}( "d'après les mesures, l'hypothèse fait reculer la fièvre",
+                     "d'après les mesures, l'hypothèse ne fait pas reculer la fièvre"
+                     : "Incertain" &gt;&gt; @Trancher, "Tenu" &gt;&gt; @Etendre )
+         &gt;&gt; $Tour = [ $Tour &gt;&gt; Compter ] &gt;&gt; Essayer &gt;&gt; Mesurer
+       } &lt;&lt; D=0, R=3
+    &gt;&gt; @Trancher</code></pre>
+      <p>Au premier tour, aucune hypothèse n'a été essayée : les registres ne permettent ni de confirmer, ni de contredire. C'est « non établi », et cela ne prouve rien contre le lavage des mains. Le compteur <code>$Tour</code> passe alors à 1 et désigne l'hypothèse H1. On l'essaie un mois, on mesure, et on compare de nouveau, trois fois au plus. Chaque comparaison a quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
       <ul class="cards">
         <li class="card">
           <p class="mask" aria-hidden="true">00</p>
           <h3><code>NonEtabli</code></h3>
           <p class="when">Aucune des deux n'est établie</p>
-          <dl><dt>On lit</dt><dd>« Registres de 1846, sans lavage : 11,4 % de décès chez les médecins, 2,8 % chez les sages-femmes. »</dd><dt>On retient</dt><dd>Un écart, mais personne n'a essayé.</dd><dt>Ensuite</dt><dd>imposer le lavage aux médecins, mesurer, juger de nouveau</dd></dl>
+          <dl><dt>On lit</dt><dd>« Registres de 1846 : 11,4 % de décès chez les médecins, 2,8 % chez les sages-femmes. »</dd><dt>On retient</dt><dd>Un écart, mais aucune hypothèse n'a été essayée.</dd><dt>Ensuite</dt><dd>essayer l'hypothèse du tour</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">01</p>
           <h3><code>Refute</code></h3>
           <p class="when">Seule la seconde est établie</p>
-          <dl><dt>On lit</dt><dd>« Un an de lavage : toujours 11 % de décès. »</dd><dt>On retient</dt><dd>Le lavage ne fait pas reculer la fièvre.</dd><dt>Ensuite</dt><dd>chercher une autre cause</dd></dl>
+          <dl><dt>On lit</dt><dd>« Un mois d'essai : toujours 18 % de décès. »</dd><dt>On retient</dt><dd>Cette hypothèse ne fait pas reculer la fièvre.</dd><dt>Ensuite</dt><dd>essayer l'hypothèse suivante</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">11</p>
           <h3><code>Incertain</code></h3>
           <p class="when">Les deux sont établies</p>
-          <dl><dt>On lit</dt><dd>« Un mois, elle recule. […] Le mois suivant, elle revient malgré le lavage. »</dd><dt>On retient</dt><dd>Les chiffres se contredisent.</dd><dt>Ensuite</dt><dd>demander à l'humain, qui tranche</dd></dl>
+          <dl><dt>On lit</dt><dd>« Une semaine, elle recule. […] La semaine suivante, elle revient. »</dd><dt>On retient</dt><dd>Les mesures se contredisent.</dd><dt>Ensuite</dt><dd>demander à l'humain, qui tranche</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">10</p>
           <h3><code>Tenu</code></h3>
           <p class="when">Seule la première est établie</p>
-          <dl><dt>On lit</dt><dd>« Mesures de 1848, après lavage : 1,3 % de décès chez les médecins, autant que chez les sages-femmes. »</dd><dt>On retient</dt><dd>Le lavage fait reculer la fièvre.</dd><dt>Ensuite</dt><dd>étendre le lavage à toute la maternité</dd></dl>
+          <dl><dt>On lit</dt><dd>« Juin 1847, un mois de lavage : 2,2 % de décès chez les médecins, contre 18,3 % en avril. »</dd><dt>On retient</dt><dd>Se laver les mains fait reculer la fièvre.</dd><dt>Ensuite</dt><dd>étendre le lavage à toute la maternité</dd></dl>
         </li>
       </ul>
-      <p>À Vienne, c'est l'essai qui a fait passer de 00 à 10 : les registres de 1846 n'établissaient rien, les mesures prises après le lavage ont établi l'hypothèse (<a href="https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever">chiffres de la maternité</a>, en anglais). Quelques années plus tard, le lavage était surveillé de près <a href="https://doi.org/10.1017/S0950268817000875">jusque dans la clinique des sages-femmes</a>. Les lignes des cartes 01 et 11 sont inventées : elles montrent ce que le raisonnement aurait fait d'un autre résultat. Beaucoup de médecins de l'époque ont pourtant rejeté l'idée, que personne ne savait encore expliquer.</p>
-      <p>Un raisonnement écrit en LIA-Code s'appelle un <strong>Livre</strong>. <code>{Lavage}</code> est ici un <code>{Dunn}</code> : la forme qui examine le pour et le contre.</p>
+      <p>À Vienne, c'est l'essai qui a fait passer de 00 à 10 : les registres de 1846 n'établissaient rien, les mesures prises après le lavage ont établi l'hypothèse. En 1848, la clinique des médecins est à 1,3 % de décès, autant que celle des sages-femmes (<a href="https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever">chiffres de la maternité</a>, en anglais). Quelques années plus tard, le lavage était surveillé de près <a href="https://doi.org/10.1017/S0950268817000875">jusque dans la clinique des sages-femmes</a>. Les hypothèses H2 et H3 et les lignes des cartes 01 et 11 sont inventées : elles montrent ce que le raisonnement aurait fait d'un autre résultat. Beaucoup de médecins de l'époque ont pourtant rejeté l'idée, que personne ne savait encore expliquer.</p>
+      <p>Un raisonnement écrit en LIA-Code s'appelle un <strong>Livre</strong>. <code>{Comparer}</code> est ici un <code>{Dunn}</code> : la forme qui examine le pour et le contre. <code>&lt;&lt; D=0, R=3</code> rejoue ce qui est entre accolades, trois tours au plus : c'est un <code>Reframe</code>.</p>
       <details>
         <summary>Voir le Livre complet</summary>
         <pre><code>Code(Fievre_de_Vienne) {
-    version: "0.2.0",
+    version: "0.3.0",
     lia: "1.0.2",
     intention: Analytique
 }
 
+[Hypotheses]
+    H1 : se laver les mains après l'autopsie, durée un mois
+    H2 : aérer les salles, durée un mois
+    H3 : changer le linge, durée un mois
+
 [Workers]
     Lire : Lecture_des_registres
-    Imposer : Lavage_impose_apres_l_autopsie
+    Compter : Compteur_plus_un
+    Essayer : Essai_de_l_hypothese_du_tour
     Mesurer : Mesure_des_deces
-    Chercher : Recherche_d_une_autre_cause
     Demander : Question_a_l_humain
-    Etendre : Lavage_dans_toute_la_maternite
+    Imposer : Extension_a_toute_la_maternite
 
 [Constructs]
-[Dunn.Lavage]
-[Lavage.NonEtabli]
-[Lavage.Refute]
-    ## 01 : le lavage ne fait pas reculer la fièvre
-    Chercher
-[Lavage.Incertain]
-    ## 11 : les chiffres se contredisent, l'humain tranche
-    Demander
-[Lavage.Tenu]
-    ## 10 : le lavage fait reculer la fièvre
-    Etendre
+[Dunn.Comparer]
+[Comparer.NonEtabli]
+[Comparer.Refute]
+[Comparer.Incertain]
+[Comparer.Tenu]
 
 [Pipeline]
-    Lire &gt;&gt; @Juger
+    $Tour = 0 &gt;&gt; Lire
+    &gt;&gt; {
+         {Comparer}( "d'après les mesures, l'hypothèse fait reculer la fièvre",
+                     "d'après les mesures, l'hypothèse ne fait pas reculer la fièvre"
+                     : "Incertain" &gt;&gt; @Trancher, "Tenu" &gt;&gt; @Etendre )
+         &gt;&gt; $Tour = [ $Tour &gt;&gt; Compter ] &gt;&gt; Essayer &gt;&gt; Mesurer
+       } &lt;&lt; D=0, R=3
+    &gt;&gt; @Trancher
 
-[Vienne.Juger]
-    {Lavage}( "d'après les chiffres, se laver les mains après l'autopsie fait reculer la fièvre",
-              "d'après les chiffres, se laver les mains après l'autopsie ne fait pas reculer la fièvre"
-              : "NonEtabli" &gt;&gt; @Essayer )
+[Vienne.Trancher]
+    ## 11, ou trois hypothèses essayées sans conclure : l'humain tranche
+    Demander
 
-[Vienne.Essayer]
-    ## 00 : on applique l'hypothèse, on mesure, puis on juge de nouveau
-    Imposer &gt;&gt; Mesurer &gt;&gt; @Juger</code></pre>
+[Vienne.Etendre]
+    ## 10 : l'hypothèse fait reculer la fièvre
+    Imposer</code></pre>
       </details>
     </section>
     <section>

@@ -118,90 +118,99 @@
         <h1>What is LIA-Code?</h1>
         <p class="lead"><strong>LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile.</strong> It is used to write reasoning down step by step, with its checks and what it does with each outcome, whether the reasoning is carried out by a human, by an AI, or by both together.</p>
       </div>
-      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Diagram: the question “Does washing hands save lives?” becomes two questions examined separately, then four outcomes: 00 not established, 01 refuted, 11 uncertain, 10 held. From 00, washing is required, deaths are measured, and the question is asked again."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Does washing hands save lives?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Established: fever recedes?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Established: it does not?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Not established</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Refuted</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Uncertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Held</text><path class="wire" d="M60 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Try: wash, then measure</text></svg>
+      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Diagram: the measurements are compared with two questions examined separately, then four outcomes: 00 not established, 01 refuted, 11 uncertain, 10 held. From 00 and 01, the next hypothesis is tried, deaths are measured, and the comparison is made again."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Compare the measurements</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Established: fever recedes?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Established: it does not?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Not established</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Refuted</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Uncertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Held</text><path class="wire" d="M60 312V330M180 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Try the hypothesis, measure</text></svg>
     </section>
     <section>
-      <h2>An example: washing hands, Vienna, 1847</h2>
-      <p>In the same maternity hospital, puerperal fever kills far more mothers in the doctors' clinic than in the midwives' clinic. The doctors, however, come from the autopsy room. Doctor Semmelweis puts forward a hypothesis: requiring them to wash their hands after autopsies would reduce the fever. LIA-Code does not ask one question but two, and examines them separately. If nothing is established, we try, we measure, and we judge again:</p>
-      <pre><code>[Pipeline]
-    Read &gt;&gt; @Judge
+      <h2>An example: the Vienna fever, 1847</h2>
+      <p>In the same maternity hospital, puerperal fever kills far more mothers in the doctors' clinic than in the midwives' clinic. The doctors, however, come from the autopsy room. Doctor Semmelweis looks for the cause. We read the registers, compare the measurements, try a hypothesis, and start again with the new measurements:</p>
+      <pre><code>[Hypotheses]
+    H1 : washing hands after autopsies, for one month
+    H2 : airing the wards, for one month
+    H3 : changing the linen, for one month
 
-[Vienna.Judge]
-    {Washing}( "according to the figures, washing hands after autopsies reduces the fever",
-               "according to the figures, washing hands after autopsies does not reduce the fever"
-               : "NonEtabli" &gt;&gt; @Try )
-
-[Vienna.Try]
-    Require &gt;&gt; Measure &gt;&gt; @Judge</code></pre>
-      <p>As long as nobody has tried, nothing is established, and that does not prove that washing is useless. So there are four outcomes, and the reasoning states in advance what it does with each one:</p>
+[Pipeline]
+    $Round = 0 &gt;&gt; Read
+    &gt;&gt; {
+         {Compare}( "according to the measurements, the hypothesis reduces the fever",
+                    "according to the measurements, the hypothesis does not reduce the fever"
+                    : "Incertain" &gt;&gt; @Decide, "Tenu" &gt;&gt; @Extend )
+         &gt;&gt; $Round = [ $Round &gt;&gt; Count ] &gt;&gt; Try &gt;&gt; Measure
+       } &lt;&lt; D=0, R=3
+    &gt;&gt; @Decide</code></pre>
+      <p>In the first round, no hypothesis has been tried: the registers can neither confirm nor contradict. The result is “not established”, and that proves nothing against washing hands. The counter <code>$Round</code> then moves to 1 and points to hypothesis H1. We try it for one month, measure, and compare again, three times at most. Each comparison has four outcomes, and the reasoning states in advance what it does with each one:</p>
       <ul class="cards">
         <li class="card">
           <p class="mask" aria-hidden="true">00</p>
           <h3><code>NonEtabli</code></h3>
           <p class="when">Not established: neither one is</p>
-          <dl><dt>We read</dt><dd>“Registers of 1846, no washing: 11.4% deaths in the doctors' clinic, 2.8% in the midwives'.”</dd><dt>We conclude</dt><dd>A gap, but nobody has tried.</dd><dt>Next step</dt><dd>require washing from the doctors, measure, judge again</dd></dl>
+          <dl><dt>We read</dt><dd>“Registers of 1846: 11.4% deaths in the doctors' clinic, 2.8% in the midwives'.”</dd><dt>We conclude</dt><dd>A gap, but no hypothesis has been tried.</dd><dt>Next step</dt><dd>try the hypothesis of this round</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">01</p>
           <h3><code>Refute</code></h3>
           <p class="when">Refuted: only the second is established</p>
-          <dl><dt>We read</dt><dd>“One year of washing: still 11% deaths.”</dd><dt>We conclude</dt><dd>Washing does not reduce the fever.</dd><dt>Next step</dt><dd>look for another cause</dd></dl>
+          <dl><dt>We read</dt><dd>“One month of trial: still 18% deaths.”</dd><dt>We conclude</dt><dd>This hypothesis does not reduce the fever.</dd><dt>Next step</dt><dd>try the next hypothesis</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">11</p>
           <h3><code>Incertain</code></h3>
           <p class="when">Uncertain: both are established</p>
-          <dl><dt>We read</dt><dd>“One month it recedes. […] The next month it returns despite the washing.”</dd><dt>We conclude</dt><dd>The figures contradict each other.</dd><dt>Next step</dt><dd>ask the human, who decides</dd></dl>
+          <dl><dt>We read</dt><dd>“One week it recedes. […] The next week it returns.”</dd><dt>We conclude</dt><dd>The measurements contradict each other.</dd><dt>Next step</dt><dd>ask the human, who decides</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">10</p>
           <h3><code>Tenu</code></h3>
           <p class="when">Held: only the first is established</p>
-          <dl><dt>We read</dt><dd>“Measurements of 1848, after washing: 1.3% deaths in the doctors' clinic, the same as in the midwives'.”</dd><dt>We conclude</dt><dd>Washing reduces the fever.</dd><dt>Next step</dt><dd>extend washing to the whole hospital</dd></dl>
+          <dl><dt>We read</dt><dd>“June 1847, one month of washing: 2.2% deaths in the doctors' clinic, down from 18.3% in April.”</dd><dt>We conclude</dt><dd>Washing hands reduces the fever.</dd><dt>Next step</dt><dd>extend washing to the whole hospital</dd></dl>
         </li>
       </ul>
-      <p>In Vienna, it was the trial that led from 00 to 10: the registers of 1846 established nothing, the measurements taken after washing established the hypothesis (<a href="https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever">the hospital's figures</a>). A few years later, washing was closely monitored <a href="https://doi.org/10.1017/S0950268817000875">even in the midwives' clinic</a>. The entries on cards 01 and 11 are invented: they show what the reasoning would have done with another result. Many doctors of the time nevertheless rejected the idea, which nobody could yet explain.</p>
-      <p>A piece of reasoning written in LIA-Code is called a <strong>Book</strong>. Here <code>{Washing}</code> is a <code>{Dunn}</code>, the form that examines the case for and the case against. Keywords stay in French in every Book.</p>
+      <p>In Vienna, it was the trial that led from 00 to 10: the registers of 1846 established nothing, the measurements taken after washing established the hypothesis. In 1848 the doctors' clinic was at 1.3% deaths, the same as the midwives' clinic (<a href="https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever">the hospital's figures</a>). A few years later, washing was closely monitored <a href="https://doi.org/10.1017/S0950268817000875">even in the midwives' clinic</a>. Hypotheses H2 and H3 and the entries on cards 01 and 11 are invented: they show what the reasoning would have done with another result. Many doctors of the time nevertheless rejected the idea, which nobody could yet explain.</p>
+      <p>A piece of reasoning written in LIA-Code is called a <strong>Book</strong>. Here <code>{Compare}</code> is a <code>{Dunn}</code>, the form that examines the case for and the case against. <code>&lt;&lt; D=0, R=3</code> replays what is between the braces, three rounds at most: it is a <code>Reframe</code>. Keywords stay in French in every Book.</p>
       <details>
         <summary>Show the complete Book</summary>
         <pre><code>Code(Vienna_Fever) {
-    version: "0.2.0",
+    version: "0.3.0",
     lia: "1.0.2",
     intention: Analytique
 }
 
+[Hypotheses]
+    H1 : washing hands after autopsies, for one month
+    H2 : airing the wards, for one month
+    H3 : changing the linen, for one month
+
 [Workers]
     Read : Reading_the_registers
-    Require : Washing_required_after_autopsy
+    Count : Counter_plus_one
+    Try : Trial_of_the_current_hypothesis
     Measure : Measuring_the_deaths
-    Search : Search_for_another_cause
     Ask : Question_to_the_human
-    Extend : Washing_in_the_whole_hospital
+    Require : Extension_to_the_whole_hospital
 
 [Constructs]
-[Dunn.Washing]
-[Washing.NonEtabli]
-[Washing.Refute]
-    ## 01: washing does not reduce the fever
-    Search
-[Washing.Incertain]
-    ## 11: the figures contradict each other, the human decides
-    Ask
-[Washing.Tenu]
-    ## 10: washing reduces the fever
-    Extend
+[Dunn.Compare]
+[Compare.NonEtabli]
+[Compare.Refute]
+[Compare.Incertain]
+[Compare.Tenu]
 
 [Pipeline]
-    Read &gt;&gt; @Judge
+    $Round = 0 &gt;&gt; Read
+    &gt;&gt; {
+         {Compare}( "according to the measurements, the hypothesis reduces the fever",
+                    "according to the measurements, the hypothesis does not reduce the fever"
+                    : "Incertain" &gt;&gt; @Decide, "Tenu" &gt;&gt; @Extend )
+         &gt;&gt; $Round = [ $Round &gt;&gt; Count ] &gt;&gt; Try &gt;&gt; Measure
+       } &lt;&lt; D=0, R=3
+    &gt;&gt; @Decide
 
-[Vienna.Judge]
-    {Washing}( "according to the figures, washing hands after autopsies reduces the fever",
-               "according to the figures, washing hands after autopsies does not reduce the fever"
-               : "NonEtabli" &gt;&gt; @Try )
+[Vienna.Decide]
+    ## 11, or three hypotheses tried without a conclusion: the human decides
+    Ask
 
-[Vienna.Try]
-    ## 00: apply the hypothesis, measure, then judge again
-    Require &gt;&gt; Measure &gt;&gt; @Judge</code></pre>
+[Vienna.Extend]
+    ## 10: the hypothesis reduces the fever
+    Require</code></pre>
       </details>
     </section>
     <section>
