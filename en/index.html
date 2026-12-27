@@ -118,7 +118,7 @@
         <h1>What is LIA-Code?</h1>
         <p class="lead"><strong>LIA-Code is a non-commutative algebra of reasoning that a human can read and an AI can compile.</strong> It is used to write reasoning down step by step, with its checks and what it does with each outcome, whether the reasoning is carried out by a human, by an AI, or by both together.</p>
       </div>
-      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Diagram: the measurements are compared with two questions examined separately, then four outcomes: 00 not established, 01 refuted, 11 uncertain, 10 held. From 00 and 01, the next hypothesis is tried, deaths are measured, and the comparison is made again."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Compare the measurements</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Established: fever recedes?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Established: it does not?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Not established</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Refuted</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Uncertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Held</text><path class="wire" d="M60 312V330M180 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Try the hypothesis, measure</text></svg>
+      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Diagram: the measurements are compared with two questions examined separately, then four outcomes: 00 not established, 01 refuted, 11 uncertain, 10 held. From 00, 01 and 11, the next hypothesis is tried, deaths are measured, and the comparison is made again."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Compare the measurements</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Established: fever recedes?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Established: it does not?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Not established</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Refuted</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Uncertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Held</text><path class="wire" d="M60 312V330M180 312V330M300 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="360" height="46" rx="6"/><text x="180" y="358">Try the hypothesis, measure</text></svg>
     </section>
     <section>
       <h2>An example: the Vienna fever, 1847</h2>
@@ -133,11 +133,11 @@
     &gt;&gt; {
          {Compare}( "according to the measurements, the hypothesis reduces the fever",
                     "according to the measurements, the hypothesis does not reduce the fever"
-                    : "Incertain" &gt;&gt; @Decide, "Tenu" &gt;&gt; @Extend )
+                    : "Tenu" &gt;&gt; @Extend )
          &gt;&gt; $Round = [ $Round &gt;&gt; Count ] &gt;&gt; Try &gt;&gt; Measure
        } &lt;&lt; D=0, R=3
     &gt;&gt; @Decide</code></pre>
-      <p>In the first round, no hypothesis has been tried: the registers can neither confirm nor contradict. The result is “not established”, and that proves nothing against washing hands. The counter <code>$Round</code> then moves to 1 and points to hypothesis H1. We try it for one month, measure, and compare again, three times at most. Each comparison has four outcomes, and the reasoning states in advance what it does with each one:</p>
+      <p>In the first round, no hypothesis has been tried: the registers can neither confirm nor contradict. The result is “not established”, and that proves nothing against washing hands. The counter <code>$Round</code> then moves to 1 and points to hypothesis H1. We try it for one month, measure, and compare again. Only “held” leaves the loop; after three rounds without a conclusion, the human decides. Each comparison has four outcomes, and the reasoning states in advance what it does with each one:</p>
       <ul class="cards">
         <li class="card">
           <p class="mask" aria-hidden="true">00</p>
@@ -155,7 +155,7 @@
           <p class="mask" aria-hidden="true">11</p>
           <h3><code>Incertain</code></h3>
           <p class="when">Uncertain: both are established</p>
-          <dl><dt>We read</dt><dd>“One week it recedes. […] The next week it returns.”</dd><dt>We conclude</dt><dd>The measurements contradict each other.</dd><dt>Next step</dt><dd>ask the human, who decides</dd></dl>
+          <dl><dt>We read</dt><dd>“One week it recedes. […] The next week it returns.”</dd><dt>We conclude</dt><dd>The measurements contradict each other.</dd><dt>Next step</dt><dd>try the next hypothesis</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">10</p>
@@ -169,7 +169,7 @@
       <details>
         <summary>Show the complete Book</summary>
         <pre><code>Code(Vienna_Fever) {
-    version: "0.3.0",
+    version: "0.4.0",
     lia: "1.0.2",
     intention: Analytique
 }
@@ -199,13 +199,13 @@
     &gt;&gt; {
          {Compare}( "according to the measurements, the hypothesis reduces the fever",
                     "according to the measurements, the hypothesis does not reduce the fever"
-                    : "Incertain" &gt;&gt; @Decide, "Tenu" &gt;&gt; @Extend )
+                    : "Tenu" &gt;&gt; @Extend )
          &gt;&gt; $Round = [ $Round &gt;&gt; Count ] &gt;&gt; Try &gt;&gt; Measure
        } &lt;&lt; D=0, R=3
     &gt;&gt; @Decide
 
 [Vienna.Decide]
-    ## 11, or three hypotheses tried without a conclusion: the human decides
+    ## three hypotheses tried without a conclusion: the human decides
     Ask
 
 [Vienna.Extend]

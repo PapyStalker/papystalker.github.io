@@ -118,7 +118,7 @@
         <h1>LIA-Code, c'est quoi ?</h1>
         <p class="lead"><strong>LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA.</strong> Elle sert à écrire un raisonnement étape par étape, avec ses points de contrôle et ce qu'il fait de chaque issue, qu'il soit mené par un humain, par une IA ou par les deux ensemble.</p>
       </div>
-      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Schéma : on compare les mesures avec deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu. Depuis 00 et 01, on essaie l&#x27;hypothèse suivante, on mesure, et on compare de nouveau."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Comparer les mesures</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : la fièvre recule ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : elle ne recule pas ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text><path class="wire" d="M60 312V330M180 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="250" height="46" rx="6"/><text x="125" y="358">Essayer l'hypothèse, mesurer</text></svg>
+      <svg class="fig" viewBox="-34 0 514 382" role="img" aria-label="Schéma : on compare les mesures avec deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu. Depuis 00, 01 et 11, on essaie l&#x27;hypothèse suivante, on mesure, et on compare de nouveau."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Comparer les mesures</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : la fièvre recule ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : elle ne recule pas ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text><path class="wire" d="M60 312V330M180 312V330M300 312V330M0 353H-20V31H66"/><path class="tip" d="M64 22L80 31L64 40Z"/><rect class="b" x="0" y="330" width="360" height="46" rx="6"/><text x="180" y="358">Essayer l'hypothèse, mesurer</text></svg>
     </section>
     <section>
       <h2>Un exemple : la fièvre de Vienne, 1847</h2>
@@ -133,11 +133,11 @@
     &gt;&gt; {
          {Comparer}( "d'après les mesures, l'hypothèse fait reculer la fièvre",
                      "d'après les mesures, l'hypothèse ne fait pas reculer la fièvre"
-                     : "Incertain" &gt;&gt; @Trancher, "Tenu" &gt;&gt; @Etendre )
+                     : "Tenu" &gt;&gt; @Etendre )
          &gt;&gt; $Tour = [ $Tour &gt;&gt; Compter ] &gt;&gt; Essayer &gt;&gt; Mesurer
        } &lt;&lt; D=0, R=3
     &gt;&gt; @Trancher</code></pre>
-      <p>Au premier tour, aucune hypothèse n'a été essayée : les registres ne permettent ni de confirmer, ni de contredire. C'est « non établi », et cela ne prouve rien contre le lavage des mains. Le compteur <code>$Tour</code> passe alors à 1 et désigne l'hypothèse H1. On l'essaie un mois, on mesure, et on compare de nouveau, trois fois au plus. Chaque comparaison a quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
+      <p>Au premier tour, aucune hypothèse n'a été essayée : les registres ne permettent ni de confirmer, ni de contredire. C'est « non établi », et cela ne prouve rien contre le lavage des mains. Le compteur <code>$Tour</code> passe alors à 1 et désigne l'hypothèse H1. On l'essaie un mois, on mesure, et on compare de nouveau. Seul « tenu » sort de la boucle ; après trois tours sans conclure, l'humain tranche. Chaque comparaison a quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
       <ul class="cards">
         <li class="card">
           <p class="mask" aria-hidden="true">00</p>
@@ -155,7 +155,7 @@
           <p class="mask" aria-hidden="true">11</p>
           <h3><code>Incertain</code></h3>
           <p class="when">Les deux sont établies</p>
-          <dl><dt>On lit</dt><dd>« Une semaine, elle recule. […] La semaine suivante, elle revient. »</dd><dt>On retient</dt><dd>Les mesures se contredisent.</dd><dt>Ensuite</dt><dd>demander à l'humain, qui tranche</dd></dl>
+          <dl><dt>On lit</dt><dd>« Une semaine, elle recule. […] La semaine suivante, elle revient. »</dd><dt>On retient</dt><dd>Les mesures se contredisent.</dd><dt>Ensuite</dt><dd>essayer l'hypothèse suivante</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">10</p>
@@ -169,7 +169,7 @@
       <details>
         <summary>Voir le Livre complet</summary>
         <pre><code>Code(Fievre_de_Vienne) {
-    version: "0.3.0",
+    version: "0.4.0",
     lia: "1.0.2",
     intention: Analytique
 }
@@ -199,13 +199,13 @@
     &gt;&gt; {
          {Comparer}( "d'après les mesures, l'hypothèse fait reculer la fièvre",
                      "d'après les mesures, l'hypothèse ne fait pas reculer la fièvre"
-                     : "Incertain" &gt;&gt; @Trancher, "Tenu" &gt;&gt; @Etendre )
+                     : "Tenu" &gt;&gt; @Etendre )
          &gt;&gt; $Tour = [ $Tour &gt;&gt; Compter ] &gt;&gt; Essayer &gt;&gt; Mesurer
        } &lt;&lt; D=0, R=3
     &gt;&gt; @Trancher
 
 [Vienne.Trancher]
-    ## 11, ou trois hypothèses essayées sans conclure : l'humain tranche
+    ## trois hypothèses essayées sans conclure : l'humain tranche
     Demander
 
 [Vienne.Etendre]
