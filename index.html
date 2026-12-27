@@ -22,7 +22,7 @@
  "name": "LIA-Code, c'est quoi ?",
  "inLanguage": "fr",
  "description": "LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA. Définition, exemple commenté, spécification v1.0.2.",
- "dateModified": "2026-12-26",
+ "dateModified": "2026-12-27",
  "author": {
   "@type": "Person",
   "name": "Luc Chevry"
@@ -49,7 +49,7 @@
   },
   {
    "@type": "Question",
-   "name": "Pourquoi « non commutative » ?",
+   "name": "Pourquoi « non commutative » ?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Parce que l'ordre d'un raisonnement compte. A >> B n'est pas B >> A : ce qui sort de A est ce qu'examine B."
@@ -60,7 +60,7 @@
    "name": "Que fait LIA-Code quand on ne sait pas ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction."
+    "text": "Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction."
    }
   },
   {
@@ -68,7 +68,7 @@
    "name": "À quoi ça sert ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »"
+    "text": "À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »"
    }
   },
   {
@@ -118,82 +118,85 @@
         <h1>LIA-Code, c'est quoi ?</h1>
         <p class="lead"><strong>LIA-Code est une algèbre de raisonnement non commutative, lisible par un humain et compilable par une IA.</strong> Elle sert à écrire un raisonnement étape par étape, avec ses points de contrôle et ce qu'il fait de chaque issue, qu'il soit mené par un humain, par une IA ou par les deux ensemble.</p>
       </div>
-      <svg class="fig" viewBox="0 0 480 330" role="img" aria-label="Schéma : la question « Paul est-il venu ? » devient deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="110" y="8" width="260" height="46" rx="6"/><text class="qt" x="240" y="37">Paul est-il venu ?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : il est venu ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : il n'est pas venu ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text></svg>
+      <svg class="fig" viewBox="0 0 480 330" role="img" aria-label="Schéma : la question « Se laver les mains sauve-t-il ? » devient deux questions examinées séparément, puis quatre issues : 00 non établi, 01 réfuté, 11 incertain, 10 tenu."><path class="wire" d="M240 52V84M120 112V84H360V112M120 160V192M360 160V192M60 192H420M60 192V222M180 192V222M300 192V222M420 192V222"/><rect class="q" x="80" y="8" width="320" height="46" rx="6"/><text class="qt" x="240" y="37">Se laver les mains sauve-t-il ?</text><rect class="b" x="8" y="112" width="224" height="48" rx="6"/><text x="120" y="141">Établi : la fièvre recule ?</text><rect class="b" x="248" y="112" width="224" height="48" rx="6"/><text x="360" y="141">Établi : elle ne recule pas ?</text><circle class="c" cx="60" cy="248" r="27"/><text class="m" x="60" y="255">00</text><text class="o" x="60" y="302">Non établi</text><circle class="c" cx="180" cy="248" r="27"/><text class="m" x="180" y="255">01</text><text class="o" x="180" y="302">Réfuté</text><circle class="c" cx="300" cy="248" r="27"/><text class="m" x="300" y="255">11</text><text class="o" x="300" y="302">Incertain</text><circle class="c" cx="420" cy="248" r="27"/><text class="m" x="420" y="255">10</text><text class="o" x="420" y="302">Tenu</text></svg>
     </section>
     <section>
-      <h2>Un exemple : Paul est-il venu ?</h2>
-      <p>On lit un texte et on se demande si Paul est venu. LIA-Code ne pose pas une question, mais deux, et les examine séparément :</p>
-      <pre><code>Lire &gt;&gt; {Venue}( "d'après le texte, Paul est venu",
-                 "d'après le texte, Paul n'est pas venu" )</code></pre>
-      <p>Ne pas pouvoir établir la première ne prouve pas la seconde. Il y a donc quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
+      <h2>Un exemple : se laver les mains, Vienne, 1847</h2>
+      <p>Dans la même maternité, la fièvre puerpérale tue bien plus de mères à la clinique des médecins qu'à celle des sages-femmes. Les médecins, eux, viennent de la salle d'autopsie. Le docteur Semmelweis se demande si se laver les mains y changerait quelque chose. LIA-Code ne pose pas une question, mais deux, et les examine séparément :</p>
+      <pre><code>Lire &gt;&gt; {Lavage}( "d'après les registres, se laver les mains fait reculer la fièvre",
+                  "d'après les registres, se laver les mains ne fait pas reculer la fièvre" )</code></pre>
+      <p>Tant que personne n'a essayé, rien n'est établi, et cela ne prouve pas que le lavage soit inutile. Il y a donc quatre issues, et le raisonnement dit d'avance ce qu'il fait de chacune :</p>
       <ul class="cards">
         <li class="card">
           <p class="mask" aria-hidden="true">00</p>
           <h3><code>NonEtabli</code></h3>
           <p class="when">Aucune des deux n'est établie</p>
-          <dl><dt>Le texte dit</dt><dd>« Paul avait promis de venir. »</dd><dt>On retient</dt><dd>Rien ne permet de conclure.</dd><dt>Ensuite</dt><dd>demander à l'auteur</dd></dl>
+          <dl><dt>On lit</dt><dd>« 1846, sans lavage : 11,4 % de décès chez les médecins, 2,8 % chez les sages-femmes. »</dd><dt>On retient</dt><dd>Un écart, mais personne n'a essayé.</dd><dt>Ensuite</dt><dd>faire l'essai</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">01</p>
           <h3><code>Refute</code></h3>
           <p class="when">Seule la seconde est établie</p>
-          <dl><dt>Le texte dit</dt><dd>« Paul est resté chez lui. »</dd><dt>On retient</dt><dd>Paul n'est pas venu.</dd><dt>Ensuite</dt><dd>citer le passage</dd></dl>
+          <dl><dt>On lit</dt><dd>« Un an de lavage : toujours 11 % de décès. »</dd><dt>On retient</dt><dd>Le lavage ne fait pas reculer la fièvre.</dd><dt>Ensuite</dt><dd>chercher une autre cause</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">11</p>
           <h3><code>Incertain</code></h3>
           <p class="when">Les deux sont établies</p>
-          <dl><dt>Le texte dit</dt><dd>« Paul est arrivé en retard. […] Paul est resté chez lui. »</dd><dt>On retient</dt><dd>Le texte se contredit.</dd><dt>Ensuite</dt><dd>demander à l'auteur</dd></dl>
+          <dl><dt>On lit</dt><dd>« Un mois, elle recule. […] Le mois suivant, elle revient malgré le lavage. »</dd><dt>On retient</dt><dd>Les registres se contredisent.</dd><dt>Ensuite</dt><dd>refaire l'essai</dd></dl>
         </li>
         <li class="card">
           <p class="mask" aria-hidden="true">10</p>
           <h3><code>Tenu</code></h3>
           <p class="when">Seule la première est établie</p>
-          <dl><dt>Le texte dit</dt><dd>« Paul est arrivé en retard. »</dd><dt>On retient</dt><dd>Paul est venu.</dd><dt>Ensuite</dt><dd>citer le passage</dd></dl>
+          <dl><dt>On lit</dt><dd>« 1848, avec lavage : 1,3 % de décès chez les médecins, 1,3 % chez les sages-femmes. »</dd><dt>On retient</dt><dd>Le lavage fait reculer la fièvre.</dd><dt>Ensuite</dt><dd>imposer le lavage</dd></dl>
         </li>
       </ul>
-      <p>Un raisonnement écrit en LIA-Code s'appelle un <strong>Livre</strong>. <code>{Venue}</code> est ici un <code>{Dunn}</code> : la forme qui examine le pour et le contre. Les phrases sur Paul sont données pour illustrer.</p>
+      <p>À Vienne, on est passé de 00 à 10 (<a href="https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever">chiffres de la maternité</a>, en anglais). Les lignes des cartes 01 et 11 sont inventées : elles montrent ce que le raisonnement aurait fait d'un autre résultat. Beaucoup de médecins de l'époque ont pourtant rejeté l'idée, que personne ne savait encore expliquer.</p>
+      <p>Un raisonnement écrit en LIA-Code s'appelle un <strong>Livre</strong>. <code>{Lavage}</code> est ici un <code>{Dunn}</code> : la forme qui examine le pour et le contre.</p>
       <details>
         <summary>Voir le Livre complet</summary>
-        <pre><code>Code(Venue_de_Paul) {
+        <pre><code>Code(Fievre_de_Vienne) {
     version: "0.1.0",
     lia: "1.0.2",
     intention: Analytique
 }
 
 [Workers]
-    Lire : Lecture_du_texte
-    Citer : Citation_du_passage
-    Demander : Question_a_l_auteur
+    Lire : Lecture_des_registres
+    Essayer : Essai_du_lavage
+    Chercher : Recherche_d_une_autre_cause
+    Refaire : Nouvel_essai
+    Imposer : Lavage_obligatoire
 
 [Constructs]
-[Dunn.Venue]
-[Venue.NonEtabli]
-    ## 00 : rien ne permet de conclure
-    Demander
-[Venue.Refute]
-    ## 01 : Paul n'est pas venu
-    Citer
-[Venue.Incertain]
-    ## 11 : le texte se contredit
-    Demander
-[Venue.Tenu]
-    ## 10 : Paul est venu
-    Citer
+[Dunn.Lavage]
+[Lavage.NonEtabli]
+    ## 00 : personne n'a encore essayé
+    Essayer
+[Lavage.Refute]
+    ## 01 : le lavage ne fait pas reculer la fièvre
+    Chercher
+[Lavage.Incertain]
+    ## 11 : les registres se contredisent
+    Refaire
+[Lavage.Tenu]
+    ## 10 : le lavage fait reculer la fièvre
+    Imposer
 
 [Pipeline]
-    Lire &gt;&gt; {Venue}( "d'après le texte, Paul est venu",
-                     "d'après le texte, Paul n'est pas venu" )</code></pre>
+    Lire &gt;&gt; {Lavage}( "d'après les registres, se laver les mains fait reculer la fièvre",
+                      "d'après les registres, se laver les mains ne fait pas reculer la fièvre" )</code></pre>
       </details>
     </section>
     <section>
       <h2>Les questions qu'on se pose</h2>
-      <h3>Pourquoi « non commutative » ?</h3>
+      <h3>Pourquoi « non commutative » ?</h3>
       <p>Parce que l'ordre d'un raisonnement compte. <code>A &gt;&gt; B</code> n'est pas <code>B &gt;&gt; A</code> : ce qui sort de A est ce qu'examine B.</p>
       <h3>Que fait LIA-Code quand on ne sait pas ?</h3>
-      <p>Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction.</p>
+      <p>Le raisonnement rend « non établi ». LIA-Code repose sur la logique intuitionniste : un énoncé n'est tenu que s'il est construit. Ce qui n'est pas construit est non établi, jamais faux. Une réfutation est elle aussi une construction.</p>
       <h3>À quoi ça sert ?</h3>
-      <p>À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »</p>
+      <p>À composer des raisonnements, connus (tirés d'une bibliothèque) ou actuels, autour d'hypothèses exprimées en langage courant, et à orchestrer les modèles d'IA et les agents qui les mènent. Son principe premier : « L'IA ne pense pas à la place de l'humain. Elle magnifie son raisonnement. »</p>
       <h3>Est-ce un langage de programmation ?</h3>
       <p>Pas au sens impératif. LIA-Code ne manipule pas des données au sens classique, il orchestre des intentions. Chaque programme est un Manifeste : il porte à la fois son identité, son code, sa documentation et sa traçabilité.</p>
       <h3>Où en est le projet ?</h3>
@@ -213,6 +216,6 @@
       </ul>
     </section>
   </main>
-  <footer><p>© 2025-2026 Luc Chevry. Page mise à jour le 26 décembre 2026.</p></footer>
+  <footer><p>© 2025-2026 Luc Chevry. Page mise à jour le 27 décembre 2026.</p></footer>
 </body>
 </html>
